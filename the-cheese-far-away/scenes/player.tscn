@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cad1888ubuo1k"]
+
+[ext_resource type="Script" uid="uid://bmw5qesa046y8" path="res://character_body_3d.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bx3dq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bx3dq"]
+
+[node name="player" type="CharacterBody3D" unique_id=1125561966]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1192383373]
+shape = SubResource("CapsuleShape3D_bx3dq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=418960]
+cast_shadow = 2
+mesh = SubResource("CapsuleMesh_bx3dq")
+
+[node name="neck" type="Node3D" parent="." unique_id=205766104]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.70197904, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck" unique_id=201217933]
+fov = 59.5
