@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ddp6430gli65j"]
+
+[ext_resource type="Script" uid="uid://yqw1n7erbn6d" path="res://mini_rocket.gd" id="1_njbhw"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bx3dq"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 1.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bx3dq"]
+height = 1.2
+radius = 0.1
+
+[node name="mini_rocket" type="RigidBody3D" unique_id=1850509658]
+script = ExtResource("1_njbhw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=862251933]
+mesh = SubResource("CylinderMesh_bx3dq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1317329693]
+shape = SubResource("CylinderShape3D_bx3dq")

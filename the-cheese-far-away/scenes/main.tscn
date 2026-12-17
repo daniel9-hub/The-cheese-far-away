@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cad1888ubuo1k" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cxxue44dsbrb" path="res://rocket.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://ddp6430gli65j" path="res://mini_rocket.tscn" id="3_sugp2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mfa3n"]
 
@@ -76,3 +77,6 @@ physics_material_override = SubResource("PhysicsMaterial_0wfyh")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1063604775]
 transform = Transform3D(1, 0, 0, 0, -0.040403843, 0.9991834, 0, -0.9991834, -0.040403843, 0, 1.9575276, 8.644724)
 shadow_enabled = true
+
+[node name="mini_rocket" parent="." unique_id=1850509658 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98393095, 2.8669963)
