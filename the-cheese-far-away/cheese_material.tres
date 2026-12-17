@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckyddei1h2dkj"]
+
+[resource]
+albedo_color = Color(1, 0.70980394, 0.105882354, 1)
+metallic_specular = 1.0
+roughness = 0.15
+clearcoat_enabled = true
+clearcoat_roughness = 0.08

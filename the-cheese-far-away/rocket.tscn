@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxxue44dsbrb"]
 
 [ext_resource type="Script" uid="uid://dempuh7fs0elo" path="res://rocket.gd" id="1_fj03e"]
+[ext_resource type="PackedScene" uid="uid://c2u7g2isijy00" path="res://exhaust.tscn" id="2_5gt1y"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bx3dq"]
 height = 4.0
@@ -17,3 +18,11 @@ mesh = SubResource("CylinderMesh_bx3dq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1570669200]
 shape = SubResource("CylinderShape3D_bx3dq")
+
+[node name="neck" type="Node3D" parent="." unique_id=1672689688]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.70197904, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck" unique_id=951606904]
+
+[node name="exhaust" parent="." unique_id=288393303 instance=ExtResource("2_5gt1y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1035058, 0)
