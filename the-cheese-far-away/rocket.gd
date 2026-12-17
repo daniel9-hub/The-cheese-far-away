@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-@export var thrust := 0#1200000.0
+@export var thrust := 120000.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 	
 func _physics_process(delta):
 	if Input.is_action_pressed("thrust"):
-		apply_central_force(-global_transform.basis.y * thrust)
+		apply_central_force(global_transform.basis.y * thrust)
