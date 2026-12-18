@@ -23,7 +23,7 @@ mesh = SubResource("CylinderMesh_bx3dq")
 shape = SubResource("CylinderShape3D_bx3dq")
 
 [node name="neck" type="Node3D" parent="." unique_id=1672689688]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.70197904, 0)
+transform = Transform3D(0.05, 0, 0, 0, 0.04649711, 0.01838529, 0, -0.01838529, 0.04649711, 0, 2.4703012, 4.5991707)
 
 [node name="Camera3D" type="Camera3D" parent="neck" unique_id=951606904]
 

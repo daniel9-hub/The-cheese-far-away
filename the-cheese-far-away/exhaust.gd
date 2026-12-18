@@ -10,7 +10,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	spawn_ball()
+	if Input.is_action_pressed("thrust"):
+		spawn_ball()
 
 func _physics_process(delta: float) -> void:
 	var distance = rocket.global_position.distance_to(last_pos)
