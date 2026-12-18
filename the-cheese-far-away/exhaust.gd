@@ -14,9 +14,9 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	var distance = rocket.global_position.distance_to(last_pos)
-	if distance >= 0.15:
-		points.push_front(rocket.global_position)
-		last_pos = rocket.global_position
+	if distance >= 2.35:
+		points.push_front(rocket.global_position - Vector3(0,2,0))
+		last_pos = rocket.global_position - Vector3(0,2,0)
 	generate_mesh()
 
 func generate_mesh():		# This func was generated with ai because it would take me way too long to make and when i was making this i found out that my aliexpress order is delayed by almost 2 weeks because the dumb seller didnt disclose that they would ship it 1 and a half weeks after i ordered it, even though their policy says they ship within 48-72 hours so my christmas gift wont come on christmas and if i also tried to write this code my laptop would probably not survive it
@@ -65,7 +65,7 @@ func generate_mesh():		# This func was generated with ai because it would take m
 			var c = (i + 1) * sides + j
 			var d = (i + 1) * sides + (j + 1) % sides
 
-			indices.append_array([a, b, c, b, d, c])
+			indices.append_array([a, c, b, b, c, d])
 
 	var arrays = []
 	arrays.resize(Mesh.ARRAY_MAX)

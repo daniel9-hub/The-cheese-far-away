@@ -9,6 +9,9 @@ height = 4.0
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bx3dq"]
 height = 4.0
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_r2l15"]
+height = 4.0
+
 [node name="rocket" type="RigidBody3D" unique_id=613615796]
 mass = 10000.0
 script = ExtResource("1_fj03e")
@@ -26,3 +29,11 @@ transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0.70197904, 0)
 
 [node name="exhaust" parent="." unique_id=288393303 instance=ExtResource("2_5gt1y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1035058, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1781221560]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=936063810]
+shape = SubResource("CylinderShape3D_r2l15")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
