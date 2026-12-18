@@ -8,8 +8,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print(-global_transform.basis.z)
-	
+	#print(-global_transform.basis.z)
+	pass
 
 func _physics_process(delta):
 	if Input.is_action_pressed("thrust"):
