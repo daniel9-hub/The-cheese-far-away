@@ -26,8 +26,8 @@ func _input(event:InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
-			neck2.rotate_y(-event.relative.x*0.002)
-			neck.rotate_x(-event.relative.y*0.002)
+			neck2.rotate_x(-event.relative.y*0.002)
+			neck.rotate_y(-event.relative.x*0.002)
 			#neck.rotate_z(-event.relative.x*0.001)
 			if neck.rotation_degrees.x > 90:
 				neck.rotation_degrees.x = 90
