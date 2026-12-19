@@ -1,6 +1,7 @@
 extends RigidBody3D
-
-@export var thrust := 120000.0
+@onready var neck = $neck
+@onready var neck2 = $neck/neck2
+@export var thrust := 500000.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,4 +19,17 @@ func _physics_process(delta):
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
-		$neck/Camera3D.make_current()
+		$neck/neck2/Camera3D.make_current()
+		
+func _input(event:InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			neck2.rotate_y(-event.relative.x*0.002)
+			neck.rotate_x(-event.relative.y*0.002)
+			#neck.rotate_z(-event.relative.x*0.001)
+			if neck.rotation_degrees.x > 90:
+				neck.rotation_degrees.x = 90
+			elif neck.rotation_degrees.x < -90:
+				neck.rotation_degrees.x = -90
