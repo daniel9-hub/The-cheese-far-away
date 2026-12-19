@@ -1,7 +1,7 @@
 extends RigidBody3D
 @onready var neck = $neck
 @onready var neck2 = $neck/neck2
-@export var thrust := 500000.0
+@export var thrust :=300000.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
