@@ -15,6 +15,14 @@ func _process(delta: float) -> void:
 func _physics_process(delta):
 	if Input.is_action_pressed("thrust"):
 		apply_central_force(global_transform.basis.y * thrust)
+	if Input.is_action_pressed("roll_ccv"):
+		rotation.y += deg_to_rad(1)
+		print("roll_ccv")
+		neck.rotate_y(deg_to_rad(-1))
+	if Input.is_action_pressed("roll_cv"):
+		rotation.y -= deg_to_rad(1)
+		print("roll_cv")
+		neck.rotate_y(deg_to_rad(1))
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
