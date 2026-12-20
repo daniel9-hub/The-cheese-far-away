@@ -1,6 +1,7 @@
 extends RigidBody3D
 @onready var neck = get_tree().current_scene.get_node("neck")			#$neck
 @onready var neck2 = get_tree().current_scene.get_node("neck/neck2")			#$neck/neck2
+@onready var moon: Node3D = get_node("../moon")
 @export var thrust :=300000.0
 @export var rotation_speed := 3.0
 # Called when the node enters the scene tree for the first time.
@@ -43,6 +44,11 @@ func _physics_process(delta):
 		print("yaw_r")
 		#$neck/neck2/Camera3D.rotation.z += deg_to_rad(1)
 	angular_velocity = global_transform.basis * input_rotation * rotation_speed
+	var moon_distance = global_position.distance_to(moon.global_position)
+	if moon_distance < 15000:
+		print("close")
+		neck.rotation.z = -180
+		gravity_scale = 0.0
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		$"../neck/neck2/Camera3D".make_current()
