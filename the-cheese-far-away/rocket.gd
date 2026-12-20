@@ -1,6 +1,6 @@
 extends RigidBody3D
-@onready var neck = $neck
-@onready var neck2 = $neck/neck2
+@onready var neck = get_tree().current_scene.get_node("neck")			#$neck
+@onready var neck2 = get_tree().current_scene.get_node("neck/neck2")			#$neck/neck2
 @export var thrust :=300000.0
 
 # Called when the node enters the scene tree for the first time.
@@ -15,29 +15,46 @@ func _process(delta: float) -> void:
 func _physics_process(delta):
 	if Input.is_action_pressed("thrust"):
 		apply_central_force(global_transform.basis.y * thrust)
+	#roll
 	if Input.is_action_pressed("roll_ccv"):
 		rotation.y += deg_to_rad(1)
 		print("roll_ccv")
-		neck.rotate_y(deg_to_rad(-1))
+		#neck.rotate_y(deg_to_rad(-1))
 	if Input.is_action_pressed("roll_cv"):
 		rotation.y -= deg_to_rad(1)
 		print("roll_cv")
-		neck.rotate_y(deg_to_rad(1))
-
+		#neck.rotate_y(deg_to_rad(1))
+	#pitch
+	if Input.is_action_pressed("pitch_f"):
+		rotation.x -= deg_to_rad(1)
+		print("pitch_f")
+		#neck.rotate_x(deg_to_rad(1))
+	if Input.is_action_pressed("pitch_b"):
+		rotation.x += deg_to_rad(1)
+		print("pitch_b")
+		#neck.rotate_x(deg_to_rad(-1))
+	if Input.is_action_pressed("yaw_l"):
+		rotation.z += deg_to_rad(1)
+		print("yaw_l")
+		#$neck/neck2/Camera3D.rotation.z -= deg_to_rad(1)
+	if Input.is_action_pressed("yaw_r"):
+		rotation.z -= deg_to_rad(1)
+		print("yaw_r")
+		#$neck/neck2/Camera3D.rotation.z += deg_to_rad(1)
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
-		$neck/neck2/Camera3D.make_current()
-		
+		$"../neck/neck2/Camera3D".make_current()
+		pass
 func _input(event:InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if Input.MOUSE_MODE_CAPTURED:
-		if event is InputEventMouseMotion:
-			neck2.rotate_x(-event.relative.y*0.002)
-			neck.rotate_y(-event.relative.x*0.002)
+	#if Input.MOUSE_MODE_CAPTURED:
+		#if event is InputEventMouseMotion:
+			#neck2.rotate_x(-event.relative.y*0.002)
+			#neck.rotate_y(-event.relative.x*0.002)
 			#neck.rotate_z(-event.relative.x*0.001)
-			if neck.rotation_degrees.x > 90:
-				neck.rotation_degrees.x = 90
-			elif neck.rotation_degrees.x < -90:
-				neck.rotation_degrees.x = -90
+			#if neck.rotation_degrees.x > 90:
+				#neck.rotation_degrees.x = 90
+			#elif neck.rotation_degrees.x < -90:
+				#neck.rotation_degrees.x = -90

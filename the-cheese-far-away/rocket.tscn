@@ -32,29 +32,24 @@ visible = false
 mesh = SubResource("CylinderMesh_bx3dq")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1819445942]
+transform = Transform3D(0.9070331, 0, 0.4210594, 0, 1, 0, -0.4210594, 0, 0.9070331, 0, 0, 0)
 mesh = ExtResource("2_r2l15")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=41942056]
+transform = Transform3D(0.9070331, 0, 0.4210594, 0, 1, 0, -0.4210594, 0, 0.9070331, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_r2l15")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=254553292]
+transform = Transform3D(0.9070331, 0, 0.4210594, 0, 1, 0, -0.4210594, 0, 0.9070331, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_tpb7v")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1310892513]
+transform = Transform3D(0.9070331, 0, 0.4210594, 0, 1, 0, -0.4210594, 0, 0.9070331, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_cum1y")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1570669200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.712206, 0)
 shape = SubResource("CylinderShape3D_bx3dq")
-
-[node name="neck" type="Node3D" parent="." unique_id=1269752024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.712, 0)
-
-[node name="neck2" type="Node3D" parent="neck" unique_id=1672689688]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
-
-[node name="Camera3D" type="Camera3D" parent="neck/neck2" unique_id=951606904]
-transform = Transform3D(20, 0, 0, 0, 20, 1.4305114e-06, 0, -1.4305114e-06, 20, 0, 1.7206345, 192.1651)
 
 [node name="exhaust" parent="." unique_id=288393303 instance=ExtResource("2_5gt1y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6087, 0)

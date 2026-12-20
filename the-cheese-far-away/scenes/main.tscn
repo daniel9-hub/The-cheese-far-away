@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cad1888ubuo1k" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cxxue44dsbrb" path="res://rocket.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://ddp6430gli65j" path="res://mini_rocket.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="4_jyhfs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mfa3n"]
 
@@ -67,7 +68,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5138493, 0.6920562, 0)
 shape = SubResource("ConcavePolygonShape3D_0wfyh")
 
 [node name="player" parent="." unique_id=1125561966 instance=ExtResource("1_o5qli")]
-transform = Transform3D(-0.9637665, 0, -0.26674718, 0, 1, 0, 0.26674718, 0, -0.9637665, 0.3206339, 0.9683962, 0.24275541)
+transform = Transform3D(-0.9637665, 0, -0.26674718, 0, 1, 0, 0.26674718, 0, -0.9637665, 3.7306852, 0.9683962, 4.0609994)
 
 [node name="rocket" parent="." unique_id=613615796 instance=ExtResource("2_0wfyh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6288662, 10.025595, 3.490864)
@@ -80,3 +81,13 @@ shadow_enabled = true
 
 [node name="mini_rocket" parent="." unique_id=1850509658 instance=ExtResource("3_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98393095, 2.8669963)
+
+[node name="neck" type="Node3D" parent="." unique_id=1779966601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.712, 0)
+script = ExtResource("4_jyhfs")
+
+[node name="neck2" type="Node3D" parent="neck" unique_id=136317320]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck/neck2" unique_id=303690632]
+transform = Transform3D(20, 0, 0, 0, 20, 1.4305114e-06, 0, -1.4305114e-06, 20, 0, 1.7206345, 192.1651)
