@@ -9,7 +9,6 @@ This is a game about flying a rocket powered by cheese to the moon(and soon gett
 - Q,E for roll
 - W,S for pitch
 - A,D for yaw
-
 # Screenshots
 <img width="1161" height="746" alt="Screenshot 2026-12-19 220444" src="https://github.com/user-attachments/assets/77df0a6a-f10d-47cb-9f3b-b9e77284cd52" />
 <img width="1154" height="722" alt="Screenshot 2026-12-20 205533" src="https://github.com/user-attachments/assets/0f4fb9e6-7b17-4fdc-b618-f672709469be" />
