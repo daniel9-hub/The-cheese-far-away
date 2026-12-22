@@ -18,3 +18,5 @@ func _input(event:InputEvent) -> void:
 			$neck2.rotate_x(-event.relative.y*0.002)
 			rotate_y(-event.relative.x*0.002)
 			#rotate_z(-event.relative.x*0.001)
+	if event is InputEventMouseButton:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
