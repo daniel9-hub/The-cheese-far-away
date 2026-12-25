@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="ArrayMesh"
 importer_version=1
-type="PackedScene"
+type="ArrayMesh"
 uid="uid://0fi5hc4n2f7o"
-path="res://.godot/imported/moon.glb-23cd83759edb7f813bafe65524d30e66.scn"
+path="res://.godot/imported/moon.glb-23cd83759edb7f813bafe65524d30e66.res"
 
 [deps]
 
 source_file="res://moon.glb"
-dest_files=["res://.godot/imported/moon.glb-23cd83759edb7f813bafe65524d30e66.scn"]
+dest_files=["res://.godot/imported/moon.glb-23cd83759edb7f813bafe65524d30e66.res"]
 
 [params]
 
