@@ -46,12 +46,15 @@ func _physics_process(delta):
 			print("yaw_r")
 			#$neck/neck2/Camera3D.rotation.z += deg_to_rad(1)
 		angular_velocity = global_transform.basis * input_rotation * rotation_speed
-		var moon_distance = global_position.distance_to(moon.global_position)
-		if moon_distance < 15000 and close_to_moon == false:
-			print("close")
-			neck.rotation = Vector3(0,0,PI)
-			gravity_scale = 0.0
-			close_to_moon = true
+		if not close_to_moon and is_instance_valid(moon):
+			var moon_distance = global_position.distance_to(moon.global_position)
+			if moon_distance < 15000 and close_to_moon == false:
+				print("close")
+				#neck.rotation = Vector3(0,0,PI)
+				gravity_scale = 9.81/6
+				close_to_moon = true
+				get_tree().change_scene_to_file("res://moon_scene.tscn")
+				return
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		$"../neck/neck2/Camera3D".make_current()
