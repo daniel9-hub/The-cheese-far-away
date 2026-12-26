@@ -6,14 +6,11 @@
 [ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://jadx02rkqlwb" path="res://moon.tscn" id="5_tbgi4"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mfa3n"]
-
-[sub_resource type="Sky" id="Sky_tugg1"]
-sky_material = SubResource("ProceduralSkyMaterial_mfa3n")
+[sub_resource type="Sky" id="Sky_tbgi4"]
 
 [sub_resource type="Environment" id="Environment_bx3dq"]
 background_mode = 2
-sky = SubResource("Sky_tugg1")
+sky = SubResource("Sky_tbgi4")
 
 [sub_resource type="SphereMesh" id="SphereMesh_bx3dq"]
 radius = 5.0
@@ -79,7 +76,8 @@ collision_layer = 0
 physics_material_override = SubResource("PhysicsMaterial_0wfyh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1063604775]
-transform = Transform3D(1, 0, 0, 0, -0.040403843, 0.9991834, 0, -0.9991834, -0.040403843, 0, 1.9575276, 8.644724)
+transform = Transform3D(1, 0, 0, 0, -0.119284324, 0.99286014, 0, -0.99286014, -0.119284324, 0, 1.9575276, 8.644724)
+light_energy = 0.23
 shadow_enabled = true
 
 [node name="mini_rocket" parent="." unique_id=1850509658 instance=ExtResource("3_sugp2")]
@@ -98,3 +96,11 @@ far = 100000.0
 
 [node name="moon" parent="." unique_id=2103622430 instance=ExtResource("5_tbgi4")]
 transform = Transform3D(0.8307767, 0.50655806, -0.2306707, 0.5564987, -0.74780595, 0.36207104, 0.0109130815, -0.42916813, -0.9031587, -0.30329132, 16920.008, -0.107406616)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2118490830]
+transform = Transform3D(0.9003079, -0.014629826, 0.4350076, 0.43525356, 0.030261321, -0.89979917, 0, 0.99943495, 0.033612188, 7822.6084, 583.7207, 1240.385)
+light_energy = 1519.02
+spot_range = 960135.8
+spot_attenuation = 0.9
+spot_angle = 54.78
+spot_angle_attenuation = 0.0010835615
