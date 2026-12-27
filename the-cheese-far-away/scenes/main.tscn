@@ -79,7 +79,6 @@ physics_material_override = SubResource("PhysicsMaterial_0wfyh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1063604775]
 transform = Transform3D(0.359809, 0.5859057, -0.72612125, 0.29113993, 0.6688811, 0.683985, 0.88643944, -0.4575068, 0.07008892, 0, 1.9575276, 8.644724)
-visible = false
 shadow_enabled = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="DirectionalLight3D" unique_id=1904007788]

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c67xeyrpypn6b"]
+
+[ext_resource type="PackedScene" uid="uid://jadx02rkqlwb" path="res://moon.tscn" id="1_7t6ie"]
+[ext_resource type="PackedScene" uid="uid://dr8nfw4l8pska" path="res://sun.tscn" id="2_hr6dp"]
+[ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="3_hr6dp"]
+[ext_resource type="PackedScene" uid="uid://cxxue44dsbrb" path="res://rocket.tscn" id="4_cwq1a"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_cwq1a"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tp5lq"]
+albedo_color = Color(0.25882354, 0.25490198, 0.21568628, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tp5lq"]
+
+[sub_resource type="Sky" id="Sky_cwq1a"]
+
+[sub_resource type="Environment" id="Environment_tp5lq"]
+background_mode = 2
+sky = SubResource("Sky_cwq1a")
+ambient_light_energy = 16.0
+
+[node name="moon_test3" type="Node3D" unique_id=1652659112]
+
+[node name="round_earth" type="StaticBody3D" parent="." unique_id=609512460]
+transform = Transform3D(0.8046862, 0.59155804, -0.050391, 0.5168408, -0.73975205, -0.43086252, -0.29215708, 0.320665, -0.9010096, -14673.386, 17519.398, -4898.4883)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="round_earth" unique_id=855278574]
+transform = Transform3D(10000, 0, 0, 0, 10000, 0, 0, 0, 10000, 0, -45046.15, 0)
+mesh = SubResource("SphereMesh_cwq1a")
+surface_material_override/0 = SubResource("StandardMaterial3D_tp5lq")
+
+[node name="moon" parent="." unique_id=2103622430 instance=ExtResource("1_7t6ie")]
+transform = Transform3D(0.99716574, -0.013124162, 0.07407957, 0.013006156, 0.99991316, 0.0020745425, -0.07410038, -0.0011051893, 0.9972501, -1706.666, 1303.9219, 2130.6836)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=742552055]
+transform = Transform3D(0.9819432, -0.044233643, -0.18393254, 0.14333615, -0.46056622, 0.8759757, -0.12346075, -0.88652253, -0.44590956, -5138.05, 16897.438, -6511.0117)
+light_energy = 1519.02
+spot_range = 960135.8
+spot_attenuation = 0.9
+spot_angle = 54.78
+spot_angle_attenuation = 0.0010835615
+
+[node name="sun" parent="." unique_id=1224175058 instance=ExtResource("2_hr6dp")]
+transform = Transform3D(0.8046862, 0.59155804, -0.050391, 0.5168408, -0.73975205, -0.43086252, -0.29215708, 0.320665, -0.9010096, -16575.834, 86653.44, 112163.266)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1635793879]
+transform = Transform3D(0.80468625, 0.27319223, 0.5271111, 0.51684076, 0.11455967, -0.8483819, -0.29215693, 0.95511365, -0.049012277, -11715.596, 13820.642, -3295.1602)
+light_energy = 0.17
+
+[node name="neck" type="Node3D" parent="." unique_id=1698443385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.712, 0)
+script = ExtResource("3_hr6dp")
+
+[node name="neck2" type="Node3D" parent="neck" unique_id=793336274]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck/neck2" unique_id=171304066]
+transform = Transform3D(20, 0, 0, 0, 20, 1.4305114e-06, 0, -1.4305114e-06, 20, 0, 1.7206345, 192.1651)
+far = 100000.0
+
+[node name="rocket" parent="." unique_id=613615796 instance=ExtResource("4_cwq1a")]
+transform = Transform3D(-0.79581594, 0.6055386, 0, -0.6055386, -0.79581594, 0, 0, 0, 1, -9.281089, 9335.184, -7.737484)
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_tp5lq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=689467656]
+environment = SubResource("Environment_tp5lq")

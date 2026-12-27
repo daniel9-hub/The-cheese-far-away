@@ -4,11 +4,14 @@ extends RigidBody3D
 @onready var moon: Node3D = get_node("../moon")
 @export var thrust :=30000000.0
 @export var rotation_speed := 3.0
-var close_to_moon = false
+var close_to_moon
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	var moon_distance = global_position.distance_to(moon.global_position)
+	if moon_distance < 15000:
+		close_to_moon = true
+	else:
+		close_to_moon = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -53,7 +56,7 @@ func _physics_process(delta):
 				#neck.rotation = Vector3(0,0,PI)
 				gravity_scale = 9.81/6
 				close_to_moon = true
-				get_tree().change_scene_to_file("res://moon_scene_test.tscn")
+				get_tree().change_scene_to_file("res://moon_test_3.tscn")
 				return
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:

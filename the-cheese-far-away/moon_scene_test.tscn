@@ -5,27 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://jadx02rkqlwb" path="res://moon.tscn" id="4_u0fah"]
 [ext_resource type="PackedScene" uid="uid://dr8nfw4l8pska" path="res://sun.tscn" id="5_f46kn"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_k6w2s"]
-
-[sub_resource type="Sky" id="Sky_tugg1"]
-sky_material = SubResource("ProceduralSkyMaterial_k6w2s")
-
-[sub_resource type="Environment" id="Environment_1yd3t"]
-background_mode = 2
-sky = SubResource("Sky_tugg1")
-
 [sub_resource type="SphereMesh" id="SphereMesh_5ngyp"]
 radius = 5.0
 height = 10.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0dwtc"]
 albedo_color = Color(0.2879761, 0.21149132, 0.10059809, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_n5bh2"]
-size = Vector3(10000, 0.5, 10000)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtujm"]
-albedo_color = Color(0.25882354, 0.3254902, 0.21568628, 1)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_y3xwh"]
 data = PackedVector3Array(-5000, 0.25, 5000, 5000, 0.25, 5000, -5000, -0.25, 5000, 5000, 0.25, 5000, 5000, -0.25, 5000, -5000, -0.25, 5000, 5000, 0.25, -5000, -5000, 0.25, -5000, 5000, -0.25, -5000, -5000, 0.25, -5000, -5000, -0.25, -5000, 5000, -0.25, -5000, 5000, 0.25, 5000, 5000, 0.25, -5000, 5000, -0.25, 5000, 5000, 0.25, -5000, 5000, -0.25, -5000, 5000, -0.25, 5000, -5000, 0.25, -5000, -5000, 0.25, 5000, -5000, -0.25, -5000, -5000, 0.25, 5000, -5000, -0.25, 5000, -5000, -0.25, -5000, 5000, 0.25, 5000, -5000, 0.25, 5000, 5000, 0.25, -5000, -5000, 0.25, 5000, -5000, 0.25, -5000, 5000, 0.25, -5000, -5000, -0.25, 5000, 5000, -0.25, 5000, -5000, -0.25, -5000, 5000, -0.25, 5000, 5000, -0.25, -5000, -5000, -0.25, -5000)
@@ -35,61 +20,25 @@ data = PackedVector3Array(-5000, 0.25, 5000, 5000, 0.25, 5000, -5000, -0.25, 500
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_00eub"]
 data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
+[sub_resource type="BoxMesh" id="BoxMesh_n5bh2"]
+size = Vector3(10000, 0.5, 10000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gtujm"]
+albedo_color = Color(0.25882354, 0.3254902, 0.21568628, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8ahbq"]
+
+[sub_resource type="Sky" id="Sky_tbgi4"]
+
+[sub_resource type="Environment" id="Environment_8ahbq"]
+background_mode = 2
+sky = SubResource("Sky_tbgi4")
+ambient_light_energy = 16.0
+
 [node name="moon_scene" type="Node3D" unique_id=502758286]
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1041300171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247884.95, 0, 0)
-
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=2021387476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247884.95, 0, -10812.746)
-
-[node name="rocket" parent="." unique_id=613615796 instance=ExtResource("2_8ahbq")]
-transform = Transform3D(-0.25152224, -0.087954134, -0.9638468, 0.28995577, -0.9569694, 0.011660621, -0.9233974, -0.27654007, 0.26620167, 5210.416, 10940.352, 5609.2896)
-
-[node name="neck" type="Node3D" parent="." unique_id=1137607929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.712, 0)
-script = ExtResource("3_u0fah")
-
-[node name="neck2" type="Node3D" parent="neck" unique_id=851148934]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
-
-[node name="Camera3D" type="Camera3D" parent="neck/neck2" unique_id=1102821468]
-transform = Transform3D(20, 0, 0, 0, 20, 1.4305114e-06, 0, -1.4305114e-06, 20, 0, 1.7206345, 192.1651)
-far = 100000.0
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2121908138]
-environment = SubResource("Environment_1yd3t")
 
 [node name="moon" parent="." unique_id=2103622430 instance=ExtResource("4_u0fah")]
 transform = Transform3D(-0.9998503, 0.0044713262, 0.01671063, 0.0045468127, 0.9999796, 0.004480372, -0.016690195, 0.004555624, -0.9998504, -0.30329132, 1542.7717, -0.107406616)
-
-[node name="round_earth" type="StaticBody3D" parent="moon" unique_id=1984322310]
-transform = Transform3D(0.8307768, 0.5564989, 0.010913074, 0.506558, -0.7478059, -0.4291681, -0.23067063, 0.362071, -0.90315866, -12198.207, 16392.02, -7936.766)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="moon/round_earth" unique_id=2121835436]
-transform = Transform3D(10000, 0, 0, 0, 10000, 0, 0, 0, 10000, 0, -45046.15, 0)
-mesh = SubResource("SphereMesh_5ngyp")
-surface_material_override/0 = SubResource("StandardMaterial3D_0dwtc")
-
-[node name="flat_earth" type="StaticBody3D" parent="moon" unique_id=1793503835]
-transform = Transform3D(0.8307768, 0.5564989, 0.010913074, 0.506558, -0.7478059, -0.4291681, -0.23067063, 0.362071, -0.90315866, -9415.713, 12652.989, -6126.411)
-
-[node name="ground" type="MeshInstance3D" parent="moon/flat_earth" unique_id=1793135170]
-gi_mode = 2
-mesh = SubResource("BoxMesh_n5bh2")
-surface_material_override/0 = SubResource("StandardMaterial3D_gtujm")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="moon/flat_earth" unique_id=1449082641]
-shape = SubResource("ConcavePolygonShape3D_y3xwh")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="moon/flat_earth" unique_id=214052795]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5138493, 0.6920562, 0)
-gi_mode = 2
-mesh = SubResource("BoxMesh_b5c0f")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="moon/flat_earth" unique_id=1381377378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5138493, 0.6920562, 0)
-shape = SubResource("ConcavePolygonShape3D_00eub")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="moon" unique_id=1576460771]
 transform = Transform3D(0.8307768, -0.07721675, 0.5512238, 0.506558, 0.5153054, -0.6912737, -0.23067063, 0.8535208, 0.46721852, -9414.529, 12647.815, -6133.51)
@@ -104,5 +53,53 @@ spot_attenuation = 0.9
 spot_angle = 54.78
 spot_angle_attenuation = 0.0010835615
 
-[node name="sun" parent="moon" unique_id=1224175058 instance=ExtResource("5_f46kn")]
-transform = Transform3D(0.8307768, 0.5564989, 0.010913074, 0.506558, -0.7478059, -0.4291681, -0.23067063, 0.362071, -0.90315866, -21870.414, 85415.66, 108805.57)
+[node name="sun" parent="." unique_id=1224175058 instance=ExtResource("5_f46kn")]
+transform = Transform3D(-0.8322421, -0.55370885, -0.027922742, 0.5092916, -0.74363816, -0.43315622, 0.21907797, -0.37471163, 0.9008863, 24066.967, 87344.74, -108035.26)
+
+[node name="round_earth" type="StaticBody3D" parent="." unique_id=1984322310]
+transform = Transform3D(-0.8322421, -0.55370885, -0.027922742, 0.5092916, -0.74363816, -0.43315622, 0.21907797, -0.37471163, 0.9008863, 12136.743, 17843.436, 8213.737)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="round_earth" unique_id=2121835436]
+transform = Transform3D(10000, 0, 0, 0, 10000, 0, 0, 0, 10000, 0, -45046.15, 0)
+mesh = SubResource("SphereMesh_5ngyp")
+surface_material_override/0 = SubResource("StandardMaterial3D_0dwtc")
+
+[node name="flat_earth" type="StaticBody3D" parent="." unique_id=1793503835]
+transform = Transform3D(-0.8322421, -0.55370885, -0.027922742, 0.5092916, -0.74363816, -0.43315622, 0.21907797, -0.37471163, 0.9008863, 9368.198, 14125.243, 6340.1797)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="flat_earth" unique_id=1449082641]
+shape = SubResource("ConcavePolygonShape3D_y3xwh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="flat_earth" unique_id=214052795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5138493, 0.6920562, 0)
+gi_mode = 2
+mesh = SubResource("BoxMesh_b5c0f")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="flat_earth" unique_id=1381377378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5138493, 0.6920562, 0)
+shape = SubResource("ConcavePolygonShape3D_00eub")
+
+[node name="ground" type="MeshInstance3D" parent="." unique_id=1793135170]
+transform = Transform3D(-0.8322421, -0.55370885, -0.027922742, 0.5092916, -0.74363816, -0.43315622, 0.21907797, -0.37471163, 0.9008863, 9368.198, 14125.243, 6340.1797)
+gi_mode = 2
+mesh = SubResource("BoxMesh_n5bh2")
+surface_material_override/0 = SubResource("StandardMaterial3D_gtujm")
+
+[node name="rocket" parent="." unique_id=613615796 instance=ExtResource("2_8ahbq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7752.414, 11710.031, 5419.478)
+collision_layer = 0
+physics_material_override = SubResource("PhysicsMaterial_8ahbq")
+
+[node name="neck" type="Node3D" parent="." unique_id=1170343522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6938.712, 0)
+script = ExtResource("3_u0fah")
+
+[node name="neck2" type="Node3D" parent="neck" unique_id=1267316181]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="neck/neck2" unique_id=399871522]
+transform = Transform3D(20, 0, 0, 0, 20, 1.4305114e-06, 0, -1.4305114e-06, 20, 0, 1.7206345, 192.1651)
+far = 400000000000.0
+
+[node name="WorldEnvironment2" type="WorldEnvironment" parent="." unique_id=353418386]
+environment = SubResource("Environment_8ahbq")
