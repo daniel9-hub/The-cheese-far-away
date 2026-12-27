@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dr8nfw4l8pska" path="res://sun.tscn" id="2_hr6dp"]
 [ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="3_hr6dp"]
 [ext_resource type="PackedScene" uid="uid://cxxue44dsbrb" path="res://rocket.tscn" id="4_cwq1a"]
+[ext_resource type="ArrayMesh" uid="uid://0fi5hc4n2f7o" path="res://moon.glb" id="5_tp5lq"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_cwq1a"]
 radius = 5.0
@@ -20,6 +21,18 @@ albedo_color = Color(0.25882354, 0.25490198, 0.21568628, 1)
 background_mode = 2
 sky = SubResource("Sky_cwq1a")
 ambient_light_energy = 16.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghp02"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bx3dq"]
+size = Vector3(50, 1000, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b13dd"]
+albedo_color = Color(1, 1, 0.043137256, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 1000.0
 
 [node name="moon_test3" type="Node3D" unique_id=1652659112]
 
@@ -67,3 +80,16 @@ physics_material_override = SubResource("PhysicsMaterial_tp5lq")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=689467656]
 environment = SubResource("Environment_tp5lq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=37779920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7745.707, 6392.2573, -2560.6978)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1275228921]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 19.401855, -102.4292, -34.4563)
+mesh = ExtResource("5_tp5lq")
+surface_material_override/0 = SubResource("StandardMaterial3D_ghp02")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1718323066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.140625, 383.30322, -44.15869)
+mesh = SubResource("BoxMesh_bx3dq")
+surface_material_override/0 = SubResource("StandardMaterial3D_b13dd")
