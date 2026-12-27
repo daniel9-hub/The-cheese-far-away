@@ -114,3 +114,7 @@ spot_angle_attenuation = 0.0010835615
 
 [node name="sun" parent="." unique_id=1224175058 instance=ExtResource("6_tefeu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19729.84, -135165.16)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=1447098464]
+transform = Transform3D(1, 0, 0, 0, 0.38313484, 0.9236924, 0, -0.9236924, 0.38313484, 0, 0, 0)
+light_energy = 0.17
