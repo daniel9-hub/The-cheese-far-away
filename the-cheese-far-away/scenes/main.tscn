@@ -12,13 +12,14 @@
 [sub_resource type="Environment" id="Environment_bx3dq"]
 background_mode = 2
 sky = SubResource("Sky_tbgi4")
+ambient_light_energy = 16.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_bx3dq"]
 radius = 5.0
 height = 10.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
-albedo_color = Color(0.2879761, 0.21149132, 0.10059809, 1)
+albedo_color = Color(0.25882354, 0.25490198, 0.21568628, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bx3dq"]
 size = Vector3(10000, 0.5, 10000)
@@ -77,8 +78,13 @@ collision_layer = 0
 physics_material_override = SubResource("PhysicsMaterial_0wfyh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1063604775]
-transform = Transform3D(1, 0, 0, 0, -0.119284324, 0.99286014, 0, -0.99286014, -0.119284324, 0, 1.9575276, 8.644724)
-light_energy = 0.23
+transform = Transform3D(0.359809, 0.5859057, -0.72612125, 0.29113993, 0.6688811, 0.683985, 0.88643944, -0.4575068, 0.07008892, 0, 1.9575276, 8.644724)
+visible = false
+shadow_enabled = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DirectionalLight3D" unique_id=1904007788]
+transform = Transform3D(0.6627921, 0.20943263, -0.718919, 0.7479279, -0.13874713, 0.649117, 0.036198277, -0.96792924, -0.24860106, -9.536743e-07, 1.9575267, 8.644723)
+visible = false
 shadow_enabled = true
 
 [node name="mini_rocket" parent="." unique_id=1850509658 instance=ExtResource("3_sugp2")]

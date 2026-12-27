@@ -53,7 +53,7 @@ func _physics_process(delta):
 				#neck.rotation = Vector3(0,0,PI)
 				gravity_scale = 9.81/6
 				close_to_moon = true
-				get_tree().change_scene_to_file("res://moon_scene.tscn")
+				get_tree().change_scene_to_file("res://moon_scene_test.tscn")
 				return
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
