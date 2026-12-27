@@ -1,6 +1,7 @@
 extends RigidBody3D
 @onready var neck = get_tree().current_scene.get_node("neck")			#$neck
 @onready var neck2 = get_tree().current_scene.get_node("neck/neck2")			#$neck/neck2
+@onready var player = get_tree().current_scene.get_node("player")
 @onready var moon: Node3D = get_node("../moon")
 @export var thrust :=30000000.0
 @export var rotation_speed := 3.0
@@ -48,13 +49,16 @@ func _physics_process(delta):
 			input_rotation.z -= 1
 			print("yaw_r")
 			#$neck/neck2/Camera3D.rotation.z += deg_to_rad(1)
+		if Input.is_action_just_pressed("exit"):
+			player.global_position = global_position+Vector3(2,0,0)
+			player.get_node("neck/Camera3D").make_current()
 		angular_velocity = global_transform.basis * input_rotation * rotation_speed
 		if not close_to_moon and is_instance_valid(moon):
 			var moon_distance = global_position.distance_to(moon.global_position)
 			if moon_distance < 15000 and close_to_moon == false:
 				print("close")
 				#neck.rotation = Vector3(0,0,PI)
-				gravity_scale = 9.81/6
+				gravity_scale = 1.5
 				close_to_moon = true
 				get_tree().change_scene_to_file("res://moon_test_3.tscn")
 				return

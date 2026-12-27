@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="3_hr6dp"]
 [ext_resource type="PackedScene" uid="uid://cxxue44dsbrb" path="res://rocket.tscn" id="4_cwq1a"]
 [ext_resource type="ArrayMesh" uid="uid://0fi5hc4n2f7o" path="res://moon.glb" id="5_tp5lq"]
+[ext_resource type="PackedScene" uid="uid://cad1888ubuo1k" path="res://scenes/player.tscn" id="6_b13dd"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_cwq1a"]
 radius = 5.0
@@ -93,3 +94,5 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ghp02")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.140625, 383.30322, -44.15869)
 mesh = SubResource("BoxMesh_bx3dq")
 surface_material_override/0 = SubResource("StandardMaterial3D_b13dd")
+
+[node name="player" parent="." unique_id=1125561966 instance=ExtResource("6_b13dd")]
