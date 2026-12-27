@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ddp6430gli65j" path="res://mini_rocket.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://r4ii2hwqolyc" path="res://scenes/neck.gd" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://jadx02rkqlwb" path="res://moon.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dr8nfw4l8pska" path="res://sun.tscn" id="6_tefeu"]
 
 [sub_resource type="Sky" id="Sky_tbgi4"]
 
@@ -104,3 +105,6 @@ spot_range = 960135.8
 spot_attenuation = 0.9
 spot_angle = 54.78
 spot_angle_attenuation = 0.0010835615
+
+[node name="sun" parent="." unique_id=1224175058 instance=ExtResource("6_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19729.84, -135165.16)
