@@ -3,7 +3,7 @@ extends RigidBody3D
 @onready var neck2 = get_tree().current_scene.get_node("neck/neck2")			#$neck/neck2
 @onready var player = get_tree().current_scene.get_node("player")
 @onready var moon: Node3D = get_node("../moon")
-@export var thrust :=30000000.0
+@export var thrust :=300000.0
 @export var rotation_speed := 3.0
 var close_to_moon
 # Called when the node enters the scene tree for the first time.
